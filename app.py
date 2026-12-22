@@ -1,5 +1,6 @@
-import streamlit as st
+import datetime
 import google.generativeai as genai
+import streamlit as st
 
 # Page layout configuration
 st.set_page_config(page_title="Commercial Ziping Bazi Engine", page_icon="🔮", layout="wide")
@@ -21,6 +22,13 @@ with col1:
 
 with col2:
     birth_date = st.date_input("Birth Date")
+    (Allows birth dates from 1920 to 2030, defaulting to 1980-01-01):
+birth_date = st.date_input(
+    "Birth Date",
+    value=datetime.date(1980, 1, 1),
+    min_value=datetime.date(1920, 1, 1),
+    max_value=datetime.date(2030, 12, 31),
+)
     birth_time = st.time_input("Birth Time (Select 00:00 if Unknown)")
 
 unknown_hour = st.checkbox("Birth Hour is Unknown (Trigger 3-Pillar Rectification Engine)")
@@ -35,7 +43,7 @@ if st.button("🚀 Calculate & Generate Commercial Bazi Report", type="primary")
             
             # Load Gemini Model with 7-Engine Rules
             model = genai.GenerativeModel(
-                model_name="gemini-1.5-pro",
+                model_name="gemini-2.0-flash",
                 system_instruction="""
 You are an expert Ziping Bazi Engine trained strictly on Master Joe Ng's classical analysis rules.
 Execute the 7-Engine Evaluation:
