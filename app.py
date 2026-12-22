@@ -21,13 +21,12 @@ with col1:
     gender = st.selectbox("Gender", ["Female (坤造)", "Male (乾造)"])
 
 with col2:
-    birth_date = st.date_input("Birth Date")
-birth_date = st.date_input(
-    "Birth Date",
-    value=datetime.date(1980, 1, 1),
-    min_value=datetime.date(1920, 1, 1),
-    max_value=datetime.date(2030, 12, 31),
-)
+    birth_date = st.date_input(
+        "Birth Date",
+        value=datetime.date(1980, 1, 1),
+        min_value=datetime.date(1920, 1, 1),
+        max_value=datetime.date(2030, 12, 31)
+    )
     birth_time = st.time_input("Birth Time (Select 00:00 if Unknown)")
 
 unknown_hour = st.checkbox("Birth Hour is Unknown (Trigger 3-Pillar Rectification Engine)")
