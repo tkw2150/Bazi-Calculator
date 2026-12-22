@@ -41,7 +41,7 @@ if st.button("🚀 Calculate & Generate Commercial Bazi Report", type="primary")
             
             # Load Gemini Model with 7-Engine Rules
             model = genai.GenerativeModel(
-                model_name="gemini-2.0-flash",
+                model_name="gemini-3.8-flash",
                 system_instruction="""
 You are an expert Ziping Bazi Engine trained strictly on Master Joe Ng's classical analysis rules.
 Execute the 7-Engine Evaluation:
