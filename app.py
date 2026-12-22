@@ -22,7 +22,6 @@ with col1:
 
 with col2:
     birth_date = st.date_input("Birth Date")
-    (Allows birth dates from 1920 to 2030, defaulting to 1980-1-1):
 birth_date = st.date_input(
     "Birth Date",
     value=datetime.date(1980, 1, 1),
